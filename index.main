@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EcoMind AI — Environmental Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #4ac850;
+    --green-dim: rgba(74,200,80,0.15);
+    --green-border: rgba(74,200,80,0.25);
+    --green-glow: rgba(74,200,80,0.08);
+    --bg: #080d08;
+    --bg2: rgba(255,255,255,0.03);
+    --bg3: rgba(255,255,255,0.06);
+    --text: #e4f4e4;
+    --text-muted: #6a8a6a;
+    --text-dim: #3d5c3d;
+    --border: rgba(74,200,80,0.18);
+    --radius: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(74,200,80,0.3); border-radius: 3px; }
+
+  /* UTILITY */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .section { padding: 80px 0; }
+  .section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 700; color: var(--text); margin-bottom: 12px; line-height: 1.2; }
+  .section-sub { font-size: 14px; color: var(--text-muted); max-width: 480px; line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,13,8,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 32px;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 9px;
+    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+    color: var(--green); text-decoration: none;
+  }
+  .nav-logo svg { width: 22px; height: 22px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green-dim); border: 0.5px solid var(--green-border);
+    color: var(--green); padding: 8px 18px;
+    border-radius: 8px; font-size: 13px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: rgba(74,200,80,0.25); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--green); border-radius: 2px; }
+
+  /* HERO */
+  .hero {
+    padding: 90px 32px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(74,200,80,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--green-dim); border: 0.5px solid var(--green-border);
+    color: var(--green); padding: 6px 16px;
+    border-radius: 20px; font-size: 12px; margin-bottom: 24px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero-badge svg { width: 12px; height: 12px; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 58px);
+    font-weight: 700; line-height: 1.12;
+    color: var(--text); margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero-desc {
+    font-size: 15px; color: var(--text-muted);
+    max-width: 480px; margin: 0 auto 32px; line-height: 1.75;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: #1e7a1e; border: none; color: #d0f0d0;
+    padding: 12px 26px; border-radius: 9px;
+    font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #268a26; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--green);
+    border: 0.5px solid var(--green-border);
+    padding: 12px 26px; border-radius: 9px;
+    font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: var(--green-dim); transform: translateY(-1px); }
+
+  /* AI BOX */
+  .ai-box {
+    max-width: 640px; margin: 48px auto 0;
+    background: var(--bg2); border: 0.5px solid var(--green-border);
+    border-radius: var(--radius); padding: 20px 22px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .ai-box-label { font-size: 11px; color: var(--green); margin-bottom: 10px; letter-spacing: 0.04em; }
+  .ai-input-row { display: flex; gap: 8px; }
+  .ai-input {
+    flex: 1; background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; color: var(--text); outline: none;
+    font-family: 'DM Sans', sans-serif; transition: border-color 0.2s;
+  }
+  .ai-input:focus { border-color: rgba(74,200,80,0.5); }
+  .ai-input::placeholder { color: var(--text-dim); }
+  .ai-go {
+    background: #1a6a1a; border: none; color: #a8e8a8;
+    padding: 10px 18px; border-radius: 8px;
+    font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .ai-go:hover { background: #228222; }
+  .ai-tags { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
+  .ai-tag {
+    background: var(--green-glow); border: 0.5px solid var(--border);
+    color: var(--text-muted); padding: 4px 11px;
+    border-radius: 20px; font-size: 11px; cursor: pointer; transition: color 0.2s, border-color 0.2s;
+  }
+  .ai-tag:hover { color: var(--green); border-color: var(--green-border); }
+
+  /* STATS */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; padding: 56px 0 0;
+  }
+  .stat-card {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 22px 20px; text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(74,200,80,0.4); }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700;
+    color: var(--green); margin-bottom: 5px;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 14px; margin-top: 40px;
+  }
+  .feat-card {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 24px 22px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .feat-card:hover { border-color: rgba(74,200,80,0.35); background: rgba(255,255,255,0.05); }
+  .feat-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: var(--green-dim); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .feat-icon svg { width: 17px; height: 17px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feat-card h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: #c8e8c8; margin-bottom: 7px; }
+  .feat-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  /* CARBON TRACKER */
+  .tracker-card {
+    background: var(--bg2); border: 0.5px solid var(--green-border);
+    border-radius: var(--radius); padding: 28px 26px; margin-top: 40px;
+  }
+  .tracker-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .tracker-top h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; color: #c8e8c8; }
+  .tracker-badge {
+    background: var(--green-dim); border: 0.5px solid var(--green-border);
+    color: var(--green); font-size: 11px; padding: 4px 10px; border-radius: 20px;
+  }
+  .bar-rows { display: flex; flex-direction: column; gap: 14px; }
+  .bar-item { display: flex; align-items: center; gap: 14px; }
+  .bar-label { font-size: 12px; color: var(--text-muted); width: 70px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+  .bar-val { font-size: 12px; color: var(--green); width: 40px; text-align: right; flex-shrink: 0; }
+
+  /* NEWS */
+  .news-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+  .news-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 11px; padding: 16px;
+    transition: border-color 0.2s;
+  }
+  .news-item:hover { border-color: rgba(74,200,80,0.3); }
+  .news-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .news-content p { font-size: 13px; color: #a0c0a0; line-height: 1.6; margin-bottom: 5px; }
+  .news-meta { display: flex; gap: 10px; align-items: center; }
+  .news-time { font-size: 11px; color: var(--text-dim); }
+  .news-cat {
+    font-size: 10px; color: var(--green);
+    background: var(--green-dim); border: 0.5px solid var(--border);
+    padding: 2px 8px; border-radius: 10px;
+  }
+
+  /* TEAM */
+  .team-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; margin-top: 40px;
+  }
+  .member-card {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 28px 18px; text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .member-card:hover { border-color: rgba(74,200,80,0.4); transform: translateY(-3px); }
+  .avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+    margin: 0 auto 16px;
+    border: 0.5px solid rgba(74,200,80,0.3);
+  }
+  .av1 { background: rgba(74,200,80,0.14); color: var(--green); }
+  .av2 { background: rgba(29,158,117,0.14); color: #3ecfa0; }
+  .av3 { background: rgba(99,153,34,0.14); color: #8ece3a; }
+  .member-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: #c8e8c8; margin-bottom: 5px; }
+  .member-role { font-size: 12px; color: var(--text-dim); margin-bottom: 14px; }
+  .member-badge {
+    display: inline-block; background: var(--green-dim);
+    border: 0.5px solid var(--green-border); color: var(--green);
+    font-size: 10px; padding: 3px 11px; border-radius: 20px;
+  }
+  .team-together {
+    background: var(--bg2); border: 0.5px solid rgba(74,200,80,0.35);
+    border-radius: var(--radius); padding: 20px 22px;
+    display: flex; align-items: center; gap: 18px; margin-top: 14px;
+  }
+  .stacked-avatars { display: flex; }
+  .s-av {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    border: 2px solid var(--bg);
+    margin-left: -10px;
+  }
+  .s-av:first-child { margin-left: 0; }
+  .together-info { flex: 1; }
+  .together-info h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: #c8e8c8; margin-bottom: 3px; }
+  .together-info p { font-size: 12px; color: var(--text-dim); }
+  .team-pill {
+    background: var(--green-dim); border: 0.5px solid var(--green-border);
+    color: var(--green); font-size: 12px; padding: 6px 14px; border-radius: 20px;
+  }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--bg2); border: 0.5px solid var(--green-border);
+    border-radius: 18px; padding: 52px 40px; text-align: center; margin: 0 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 200px;
+    background: radial-gradient(ellipse, rgba(74,200,80,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-banner h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+  .cta-banner p { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 28px 32px;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 8px; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--green); }
+  .footer-logo svg { width: 18px; height: 18px; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green); }
+  .footer-copy { font-size: 12px; color: var(--text-dim); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 0; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero h1 { font-size: 32px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stats-row .stat-card:last-child { grid-column: span 2; }
+    .features-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .cta-banner { padding: 36px 22px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C6 2 2 8 2 14c0 4.4 3.6 8 8 8 1.5 0 2.9-.4 4.1-1.2C19 18 22 13 22 8c0-3.3-2.7-6-6-6z"/>
+        <path d="M2 14c3-2 7-3 10-2"/>
+      </svg>
+      EcoMind AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#tracker">Carbon Tracker</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <button class="nav-cta">Get Started</button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+    AI-Powered Environmental Intelligence
+  </div>
+  <h1>Fight Climate Change<br>with <span>Intelligent AI</span></h1>
+  <p class="hero-desc">Real-time environmental insights, carbon footprint analysis, and actionable solutions powered by artificial intelligence.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Solutions</button>
+    <button class="btn-outline" onclick="document.getElementById('tracker').scrollIntoView({behavior:'smooth'})">Live Earth Data →</button>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-box-label">Ask EcoMind AI anything about the environment</div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="aiInput" placeholder="e.g. How can I reduce my carbon footprint?" onkeydown="if(event.key==='Enter')askAI()"/>
+      <button class="ai-go" onclick="askAI()">Ask AI</button>
+    </div>
+    <div class="ai-tags">
+      <span class="ai-tag" onclick="setQ('Climate change tips')">Climate tips</span>
+      <span class="ai-tag" onclick="setQ('Deforestation data')">Deforestation</span>
+      <span class="ai-tag" onclick="setQ('Green energy options')">Green energy</span>
+      <span class="ai-tag" onclick="setQ('Ocean health status')">Ocean health</span>
+      <span class="ai-tag" onclick="setQ('Air quality improvement')">Air quality</span>
+    </div>
+    <div id="aiReply" style="display:none; margin-top:14px; padding:12px 14px; background:rgba(74,200,80,0.06); border:0.5px solid rgba(74,200,80,0.2); border-radius:9px; font-size:13px; color:#a0c8a0; line-height:1.65;"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="container">
+  <div class="stats-row reveal">
+    <div class="stat-card">
+      <div class="stat-num">1.2°C</div>
+      <div class="stat-label">Global temperature rise</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">421 ppm</div>
+      <div class="stat-label">CO₂ concentration</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3.6 mm/yr</div>
+      <div class="stat-label">Sea level rise rate</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="margin-top:64px;" />
+
+<!-- FEATURES -->
+<section class="section container" id="features">
+  <div class="reveal">
+    <div class="section-label">Core features</div>
+    <div class="section-title">Everything you need to<br>make an impact</div>
+    <p class="section-sub">From real-time satellite monitoring to personalized carbon reduction plans — all powered by AI.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg>
+      </div>
+      <h3>Live Earth Monitoring</h3>
+      <p>Real-time satellite data on deforestation, wildfires, and pollution hotspots updated every 15 minutes from global sensors.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Carbon Footprint AI</h3>
+      <p>Analyze your daily habits and get a personalized carbon reduction plan with measurable goals and milestones.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Eco Action Planner</h3>
+      <p>AI-suggested daily micro-actions proven to make measurable environmental impact — from diet shifts to energy choices.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <h3>Green Energy Guide</h3>
+      <p>Compare solar, wind, and clean energy options tailored to your exact location, budget, and consumption patterns.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h3>Pollution Heat Maps</h3>
+      <p>Interactive maps showing air, water, and soil pollution levels by region with historical trend analysis.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Community Impact</h3>
+      <p>Join eco-challenges with your community, track collective progress, and celebrate shared environmental wins.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CARBON TRACKER -->
+<section class="section container" id="tracker">
+  <div class="reveal">
+    <div class="section-label">Carbon tracker</div>
+    <div class="section-title">Know your footprint</div>
+    <p class="section-sub">Track, understand, and reduce your personal carbon emissions across every category of daily life.</p>
+  </div>
+  <div class="tracker-card reveal">
+    <div class="tracker-top">
+      <h3>Your weekly emissions overview</h3>
+      <span class="tracker-badge">↓ 14% this week</span>
+    </div>
+    <div class="bar-rows">
+      <div class="bar-item">
+        <span class="bar-label">Transport</span>
+        <div class="bar-track"><div class="bar-fill" id="b1" style="width:0%; background:#3ab83a;"></div></div>
+        <span class="bar-val">72 kg</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Food</span>
+        <div class="bar-track"><div class="bar-fill" id="b2" style="width:0%; background:#5ec85e;"></div></div>
+        <span class="bar-val">48 kg</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Energy</span>
+        <div class="bar-track"><div class="bar-fill" id="b3" style="width:0%; background:#7ee87e;"></div></div>
+        <span class="bar-val">34 kg</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Shopping</span>
+        <div class="bar-track"><div class="bar-fill" id="b4" style="width:0%; background:#a0f0a0;"></div></div>
+        <span class="bar-val">22 kg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- NEWS -->
+<section class="section container" id="news">
+  <div class="reveal">
+    <div class="section-label">AI-curated news</div>
+    <div class="section-title">Stay informed, stay ahead</div>
+    <p class="section-sub">Our AI scans thousands of sources daily to surface the most impactful environmental stories.</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-item reveal">
+      <div class="news-dot" style="background:#3ab83a;"></div>
+      <div class="news-content">
+        <p>Antarctic ice sheet loses record 36 billion tonnes in a single year, scientists warn of accelerating melt pace.</p>
+        <div class="news-meta">
+          <span class="news-time">2 hours ago</span>
+          <span class="news-cat">Climate Science</span>
+        </div>
+      </div>
+    </div>
+    <div class="news-item reveal">
+      <div class="news-dot" style="background:#5ec85e;"></div>
+      <div class="news-content">
+        <p>India surpasses solar energy target — 200 GW of clean power installed two years ahead of schedule.</p>
+        <div class="news-meta">
+          <span class="news-time">5 hours ago</span>
+          <span class="news-cat">Renewable Energy</span>
+        </div>
+      </div>
+    </div>
+    <div class="news-item reveal">
+      <div class="news-dot" style="background:#7ee87e;"></div>
+      <div class="news-content">
+        <p>New AI model can predict wildfire spread 72 hours in advance with 91% accuracy, saving thousands of acres.</p>
+        <div class="news-meta">
+          <span class="news-time">Yesterday</span>
+          <span class="news-cat">AI & Environment</span>
+        </div>
+      </div>
+    </div>
+    <div class="news-item reveal">
+      <div class="news-dot" style="background:#a0f0a0;"></div>
+      <div class="news-content">
+        <p>Amazon rainforest deforestation drops 50% in Brazil following new satellite monitoring enforcement program.</p>
+        <div class="news-meta">
+          <span class="news-time">2 days ago</span>
+          <span class="news-cat">Deforestation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TEAM -->
+<section class="section container" id="team">
+  <div class="reveal">
+    <div class="section-label">Our team</div>
+    <div class="section-title">Meet the builders</div>
+    <p class="section-sub">The passionate minds behind EcoMind AI building technology for a healthier planet.</p>
+  </div>
+  <div class="team-grid">
+    <div class="member-card reveal">
+      <div class="avatar av1">S</div>
+      <div class="member-name">Shaivi</div>
+    </div>
+    <div class="member-card reveal">
+      <div class="avatar av2">BS</div>
+      <div class="member-name">Bishal Sarkar</div>
+    </div>
+    <div class="member-card reveal">
+      <div class="avatar av3">SD</div>
+      <div class="member-name">Sriveli Dinesh</div>
+    </div>
+  </div>
+  <div class="team-together reveal">
+    <div class="stacked-avatars">
+      <div class="s-av av1">S</div>
+      <div class="s-av av2">BS</div>
+      <div class="s-av av3">SD</div>
+    </div>
+    <div class="together-info">
+      <h3>EcoMind AI Team</h3>
+      <p>Shaivi · Bishal Sarkar · Sriveli Dinesh · 3 members building for the planet</p>
+    </div>
+    <span class="team-pill">Team</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CTA -->
+<section class="section container">
+  <div class="cta-banner reveal">
+    <div class="section-label" style="margin-bottom:14px;">Take action today</div>
+    <h2>Ready to make a difference?</h2>
+    <p>Join thousands of individuals and organizations using EcoMind AI to protect our planet.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-primary">Start for free</button>
+      <button class="btn-outline">Learn more →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C6 2 2 8 2 14c0 4.4 3.6 8 8 8 1.5 0 2.9-.4 4.1-1.2C19 18 22 13 22 8c0-3.3-2.7-6-6-6z"/>
+        <path d="M2 14c3-2 7-3 10-2"/>
+      </svg>
+      EcoMind AI
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">GitHub</a>
+    </div>
+    <p class="footer-copy">© 2026 EcoMind AI · Built to protect our planet</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Bar animation on scroll
+  const barTargets = { b1: 72, b2: 48, b3: 34, b4: 22 };
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          document.getElementById('b1').style.width = '72%';
+          document.getElementById('b2').style.width = '48%';
+          document.getElementById('b3').style.width = '34%';
+          document.getElementById('b4').style.width = '22%';
+        }, 200);
+        barObs.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  const trackerEl = document.querySelector('.tracker-card');
+  if (trackerEl) barObs.observe(trackerEl);
+
+  // AI input tag fill
+  function setQ(q) {
+    document.getElementById('aiInput').value = q;
+    document.getElementById('aiInput').focus();
+  }
+
+  // Simple AI reply simulation
+  const replies = {
+    default: "Great question! Based on current environmental data, there are several impactful actions you can take. Reducing meat consumption, switching to renewable energy, and cutting car travel are among the highest-impact changes individuals can make. EcoMind AI can generate a personalized plan based on your lifestyle.",
+    climate: "To fight climate change, start with your biggest sources of emissions: transport (switch to EV or public transit), diet (reduce beef consumption), and home energy (switch to renewables). Small consistent changes compound into significant impact over time.",
+    deforestation: "Global deforestation rates have slowed 15% since 2020, but we still lose about 10 million hectares per year. Brazil and Indonesia are the biggest hotspots. Supporting certified sustainable products and reforestation charities makes a real difference.",
+    energy: "Solar is now the cheapest electricity in history. A typical rooftop solar setup pays back in 6–9 years and eliminates 1.5 tonnes of CO₂ annually. Wind energy is growing 20% year-on-year globally. Your location determines the best option.",
+    ocean: "Ocean health is declining — sea surface temperatures hit record highs in 2024. Coral bleaching now affects 54% of global reefs. Reducing single-use plastics, supporting marine protected areas, and cutting CO₂ emissions are the most effective interventions.",
+    air: "Air quality has improved in developed nations but worsened in parts of South Asia and Africa. Indoor air is often 5x more polluted than outdoor. HEPA filters, ventilation, and reducing fossil fuel use at home make the biggest difference."
+  };
+
+  function askAI() {
+    const q = document.getElementById('aiInput').value.trim().toLowerCase();
+    if (!q) return;
+    const box = document.getElementById('aiReply');
+    box.style.display = 'block';
+    box.innerHTML = '<span style="color:var(--green)">EcoMind AI:</span> Thinking...';
+    setTimeout(() => {
+      let reply = replies.default;
+      if (q.includes('climate') || q.includes('footprint') || q.includes('reduce')) reply = replies.climate;
+      else if (q.includes('deforest') || q.includes('forest') || q.includes('tree')) reply = replies.deforestation;
+      else if (q.includes('energy') || q.includes('solar') || q.includes('wind')) reply = replies.energy;
+      else if (q.includes('ocean') || q.includes('sea') || q.includes('coral')) reply = replies.ocean;
+      else if (q.includes('air') || q.includes('pollution') || q.includes('quality')) reply = replies.air;
+      box.innerHTML = '<span style="color:var(--green)">EcoMind AI:</span> ' + reply;
+    }, 900);
+  }
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    if (links) {
+      const shown = links.style.display === 'flex';
+      links.style.cssText = shown ? '' : 'display:flex; flex-direction:column; position:absolute; top:60px; left:0; right:0; background:#080d08; padding:20px 32px; border-bottom:0.5px solid rgba(74,200,80,0.18); gap:16px; z-index:99;';
+    }
+  }
+</script>
+</body>
+</html>
